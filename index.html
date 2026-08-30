@@ -6,6 +6,8 @@
 
     <title>Africa: The Human Story</title>
 
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.6.0/dist/maplibre-gl.css">
+
     <style>
         * {
             box-sizing: border-box;
@@ -68,6 +70,7 @@
             border-radius: 16px;
             padding: 30px;
             background: #111411;
+            margin-bottom: 35px;
         }
 
         .timeline-label {
@@ -97,21 +100,27 @@
             margin-top: 10px;
         }
 
-        .coming-next {
-            margin-top: 45px;
-            padding: 25px;
-            border-left: 3px solid #c7a96b;
-            background: #10120f;
+        .map-section {
+            margin-top: 30px;
         }
 
-        .coming-next h3 {
-            margin-top: 0;
+        .map-section h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
         }
 
-        .coming-next p {
-            color: #b7b7ad;
+        .map-section p {
             font-family: Arial, sans-serif;
-            line-height: 1.6;
+            color: #b7b7ad;
+            margin-bottom: 20px;
+        }
+
+        #map {
+            width: 100%;
+            height: 600px;
+            border-radius: 18px;
+            border: 1px solid #34372f;
+            overflow: hidden;
         }
 
         footer {
@@ -127,13 +136,18 @@
 
 <header>
     <div class="eyebrow">Interactive African History Atlas</div>
+
     <h1>Africa: The Human Story</h1>
-    <p class="subtitle">Seven million years of human history — beginning where the story began.</p>
+
+    <p class="subtitle">
+        Seven million years of human history — beginning where the story began.
+    </p>
 </header>
 
 <main>
 
     <section class="intro">
+
         <h2>Human Origins</h2>
 
         <p>
@@ -141,11 +155,14 @@
             through ancient societies, kingdoms, civilizations, migrations,
             intellectual traditions, colonial encounters and the modern era.
         </p>
+
     </section>
 
     <section class="timeline-container">
 
-        <div class="timeline-label">Explore through time</div>
+        <div class="timeline-label">
+            Explore through time
+        </div>
 
         <div class="current-time" id="timeDisplay">
             7 million years ago
@@ -157,7 +174,6 @@
             min="0"
             max="100"
             value="0"
-            aria-label="Historical timeline"
         >
 
         <div class="timeline-dates">
@@ -167,15 +183,17 @@
 
     </section>
 
-    <section class="coming-next">
-        <h3>The map is coming next.</h3>
+    <section class="map-section">
+
+        <h2>Explore Africa</h2>
 
         <p>
-            This timeline will control an interactive map of Africa.
-            As time moves forward, documented archaeological sites,
-            hominin discoveries, peoples, cultures, kingdoms and historical
-            events will appear according to the evidence available for each period.
+            Move through the continent and explore the places connected
+            to Africa's human story.
         </p>
+
+        <div id="map"></div>
+
     </section>
 
 </main>
@@ -184,6 +202,7 @@
     Africa: The Human Story — Historical information supported by archaeological,
     scholarly and institutional sources.
 </footer>
+
 
 <script>
     const timeline = document.getElementById("timeline");
@@ -198,20 +217,57 @@
             return;
         }
 
-        const yearsAgo = Math.round(7000000 * (1 - position / 100));
+        const yearsAgo = Math.round(
+            7000000 * (1 - position / 100)
+        );
 
         if (yearsAgo >= 1000000) {
+
             timeDisplay.textContent =
-                (yearsAgo / 1000000).toFixed(1) + " million years ago";
+                (yearsAgo / 1000000).toFixed(1)
+                + " million years ago";
+
         } else if (yearsAgo >= 1000) {
+
             timeDisplay.textContent =
-                Math.round(yearsAgo / 1000).toLocaleString() +
-                ",000 years ago";
+                Math.round(yearsAgo / 1000).toLocaleString()
+                + ",000 years ago";
+
         } else {
+
             timeDisplay.textContent =
-                yearsAgo.toLocaleString() + " years ago";
+                yearsAgo.toLocaleString()
+                + " years ago";
+
         }
+
     });
+</script>
+
+
+<script type="module">
+
+    import * as maplibregl
+    from "https://unpkg.com/maplibre-gl@^6.6.0/dist/maplibre-gl.mjs";
+
+    const map = new maplibregl.Map({
+
+        container: "map",
+
+        style:
+        "https://demotiles.maplibre.org/style.json",
+
+        center: [20, 2],
+
+        zoom: 2.4
+
+    });
+
+    map.addControl(
+        new maplibregl.NavigationControl(),
+        "top-right"
+    );
+
 </script>
 
 </body>
